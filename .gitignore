@@ -1,0 +1,41 @@
+# Python build and environment files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Local credentials and tool license
+.env
+.env.*
+!.env.example
+license.txt
+
+# Imaging data, manifests, and saved study outputs
+/data/
+/raw_data/
+/prepared_data/
+/manifests/
+/resources/
+/outputs/
+/runs/
+/checkpoints/
+*.nii
+*.nii.gz
+*.nrrd
+*.mgz
+*.dcm
+*.dicom
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Local system files
+.DS_Store
