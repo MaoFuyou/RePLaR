@@ -1,0 +1,4 @@
+region,spearman_rho,ci_95_lower,ci_95_upper
+Braak I–II,0.241,0.078,0.394
+Braak III–IV,0.376,0.199,0.540
+Braak V–VI,0.295,0.112,0.467

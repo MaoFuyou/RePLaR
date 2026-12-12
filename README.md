@@ -2,9 +2,13 @@
 
 **Regional Progression-Guided Latent Residual Learning for Longitudinal PET Forecasting**
 
-RePLaR forecasts a three-dimensional follow-up brain PET scan from baseline PET, registered T1-weighted MRI, baseline clinical covariates and regional uptake, and a specified follow-up interval. The forecast is expressed in standardized uptake value ratio (SUVR).
+RePLaR predicts a 3D brain PET scan at a specified follow-up interval. It uses baseline PET, registered T1-weighted MRI, clinical variables and regional tracer uptake. The output is a map of standardized uptake value ratios (SUVR).
+
+[Reproduction guide](docs/reproducing.md) · [Benchmark results](results/README.md) · [Model code](RePLaR/)
 
 ## Method
+
+![RePLaR architecture showing baseline inputs, time-conditioned residual prediction, regional modulation and gated calibration](figures/architecture.png)
 
 1. Encode baseline PET and MRI on a shared spatial grid.
 2. Predict a time-conditioned change in PET latent space relative to baseline.
@@ -21,17 +25,30 @@ The training objective supervises both the follow-up image and regional change, 
 | [AIBL](https://aibl.org.au/) | Amyloid | [¹¹C]PiB | 161 | 546 |
 | [OASIS-3](https://sites.wustl.edu/oasisbrains/home/oasis-3/) | Amyloid | [¹⁸F]AV-45 | 89 | 101 |
 
-Evaluation uses subject-level five-fold splits within each cohort. Each participant's visits and longitudinal pairs stay in one fold. The study includes 1,482 eligible pairs from 627 participants. The matched method comparison uses 1,456 pairs from 614 participants.
+The three cohorts comprise 1,482 eligible longitudinal pairs from 627 participants. Five-fold cross-validation is performed separately within each cohort. All visits and pairs from a participant stay in the same fold.
+
+## Results
+
+RePLaR achieved the highest PSNR and 3D SSIM among 13 methods in all three cohorts. On AIBL, PSNR reached **28.34 dB**, 1.01 dB above the next highest result (latent residual regression, 27.33 dB).
+
+| Cohort | PSNR ↑ (dB) | 3D SSIM ↑ | MAE ↓ (SUVR) |
+| --- | ---: | ---: | ---: |
+| ADNI tau | 29.93 | 0.807 | 0.127 |
+| AIBL PiB | 28.34 | 0.749 | 0.161 |
+| OASIS-3 AV45 | 32.44 | 0.911 | 0.099 |
+
+[All 13 methods and 95% confidence intervals](results/README.md) · [Benchmark CSV](results/benchmark.csv)
+
+### Regional tau PET change
+
+In ADNI, predicted and observed annualized changes in SUVR were positively correlated in all three Braak regions. The strongest association was in Braak III–IV (Spearman ρ = 0.376, 95% CI 0.199–0.540).
+
+![Spearman correlations and 95% confidence intervals for annualized regional tau PET change in ADNI](figures/regional-tau.png)
+
+[Regional estimates](results/README.md#regional-tau-pet) · [Regional CSV](results/regional_tau.csv)
 
 ## Code and data
 
-The [RePLaR package](RePLaR/) implements the paper's v4 model. The repository
-also provides fold-specific training launchers and out-of-fold PET export
-and evaluation scripts.
-The paper forecasts a deterministic latent residual conditioned on the baseline
-visit and the requested time interval.
-
-See the [reproduction guide](docs/reproducing.md) for the input schema,
-training commands, checkpoint layout, and evaluation workflow.
+The [RePLaR package](RePLaR/) implements the v4 model with deterministic latent residual prediction. The [scripts](scripts/) cover fold-specific training, out-of-fold PET export and evaluation. See the [reproduction guide](docs/reproducing.md) for the input schema, training commands and checkpoint layout.
 
 Request access to imaging and clinical data through the corresponding cohort links above.
