@@ -18,8 +18,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from tautrajdiff.autoencoder import PETAutoencoderKL3D
-from tautrajdiff.data import ADNIStrictLongitudinalDataset, load_nifti_tensor, normalize_pet_suvr
+from RePLaR.autoencoder import PETAutoencoderKL3D
+from RePLaR.data import ADNIStrictLongitudinalDataset, load_nifti_tensor, normalize_pet_suvr
 
 
 def parse_folds(value: str) -> tuple[int, ...]:

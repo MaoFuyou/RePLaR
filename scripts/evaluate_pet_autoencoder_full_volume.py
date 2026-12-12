@@ -18,9 +18,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from tautrajdiff.autoencoder import PETAutoencoderKL3D
-from tautrajdiff.data import ADNIStrictScanDataset, load_nifti_tensor
-from tautrajdiff.metrics import masked_ssim3d_numpy
+from RePLaR.autoencoder import PETAutoencoderKL3D
+from RePLaR.data import ADNIStrictScanDataset, load_nifti_tensor
+from RePLaR.metrics import masked_ssim3d_numpy
 
 
 def parse_shape(value: str) -> tuple[int, int, int]:

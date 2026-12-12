@@ -25,9 +25,9 @@ Evaluation uses subject-level five-fold splits within each cohort. Each particip
 
 ## Code and data
 
-This repository contains the paper's v4 model, fold-specific training
-launchers, and out-of-fold PET export and evaluation scripts.
-The implementation retains the original `tautrajdiff` Python namespace.
+The [RePLaR package](RePLaR/) implements the paper's v4 model. The repository
+also provides fold-specific training launchers and out-of-fold PET export
+and evaluation scripts.
 The paper forecasts a deterministic latent residual conditioned on the baseline
 visit and the requested time interval.
 

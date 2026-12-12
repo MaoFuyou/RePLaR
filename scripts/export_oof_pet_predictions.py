@@ -30,9 +30,9 @@ from scripts.train_braakflow_latent_flow import (
     load_latent_statistics,
     load_residual_statistics,
 )
-from tautrajdiff.autoencoder import PETAutoencoderKL3D
-from tautrajdiff.braakflow import GatedTrajectoryCorrectionHybridLatentResidualFlow, MRIConditionEncoder3D
-from tautrajdiff.data import ADNIStrictLongitudinalDataset
+from RePLaR.autoencoder import PETAutoencoderKL3D
+from RePLaR.braakflow import GatedTrajectoryCorrectionHybridLatentResidualFlow, MRIConditionEncoder3D
+from RePLaR.data import ADNIStrictLongitudinalDataset
 
 
 DATASETS = {

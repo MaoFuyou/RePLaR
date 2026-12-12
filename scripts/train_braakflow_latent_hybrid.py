@@ -35,8 +35,8 @@ from scripts.train_braakflow_latent_flow import (
     set_seed,
     sha256,
 )
-from tautrajdiff.autoencoder import PETAutoencoderKL3D
-from tautrajdiff.braakflow import (
+from RePLaR.autoencoder import PETAutoencoderKL3D
+from RePLaR.braakflow import (
     BoundedHybridLatentResidualFlow,
     BoundedMoEHybridLatentResidualFlow,
     HybridLatentResidualFlow,
@@ -45,8 +45,8 @@ from tautrajdiff.braakflow import (
     NonlinearMoEHybridLatentResidualFlow,
     ProgressionScaledHybridLatentResidualFlow,
 )
-from tautrajdiff.data import ADNIStrictLongitudinalDataset
-from tautrajdiff.metrics import masked_longitudinal_metrics_numpy
+from RePLaR.data import ADNIStrictLongitudinalDataset
+from RePLaR.metrics import masked_longitudinal_metrics_numpy
 
 
 def parse_args() -> argparse.Namespace:
