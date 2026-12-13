@@ -8,12 +8,12 @@ RePLaR predicts a 3D brain PET scan at a specified follow-up interval. It uses b
 
 ## Method
 
-![RePLaR architecture showing baseline inputs, time-conditioned residual prediction, regional modulation and gated calibration](figures/architecture.png)
+![RePLaR flowchart from baseline multimodal encoding to follow-up PET synthesis](figures/architecture.png)
 
-1. Encode baseline PET and MRI on a shared spatial grid.
-2. Predict a time-conditioned change in PET latent space relative to baseline.
-3. Modulate the residual using baseline regional uptake, then calibrate it with the model's predicted regional changes.
-4. Add the calibrated residual to the baseline representation and decode it to follow-up PET.
+- **(a) Baseline multimodal encoding.** Encode baseline PET, T1-weighted MRI, clinical variables and the requested interval. Extract baseline regional mean SUVR from PET.
+- **(b) Time-conditioned residual prediction.** Scale the predicted latent change by the follow-up interval and modulate it using baseline regional uptake.
+- **(c) Regional change and gating.** Estimate regional SUVR changes and combine them with baseline uptake and annualized rates to predict a gate, scale and shift.
+- **(d) Gated calibration and follow-up PET synthesis.** Apply the gated correction, add the rescaled residual to the baseline PET latent and decode the follow-up scan.
 
 The training objective supervises both the follow-up image and regional change, including the direction and annualized magnitude of uptake changes.
 
